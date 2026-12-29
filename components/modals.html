@@ -1,44 +1,29 @@
-
-  <div class="modal-overlay" id="modal-about" role="dialog" aria-modal="true" aria-labelledby="about-title">
-    <div class="modal-box">
+<div class="modal-overlay" id="modal-about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-box modal-box-wide">
       <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
+      <p class="modal-kicker">The story behind the blog</p>
       <h2 id="about-title">About Pharaoh Chirchir</h2>
-      <p>I'm a data analyst with over eight years of experience turning messy, contested data from multiple sources into decisions people actually trust. My background spans insurance, private sector, commercial security, and nonprofit sectors such as UN and Refugee processing across Kenya Arica and Middle East.</p>
-      <p>I write for analysts who are past the basics and want to go deeper — technically and strategically. Every post here is built around a real problem, a reproducible approach, and a clear business outcome.</p>
+      <p>I am a Senior Data Analyst who has spent the last eight-plus years working close to the point where data stops being theory and starts affecting real decisions. My work has moved across operations, reporting, business analytics, data quality, dashboards, machine learning experiments, and AI-assisted knowledge tools.</p>
+      <p>My background spans insurance, private sector operations, commercial security, and humanitarian / refugee processing work across Kenya, Africa, and the Middle East. That mix shaped how I think about analytics: a dashboard is only useful when people trust the numbers, understand the trade-offs, and can act on the insight without needing a technical translator beside them.</p>
+      <p>This blog is where I document that practical side of data work. I write about SQL, Python, Power BI, data cleaning, machine learning, Microsoft Fabric, and AI — but always through real business questions: What changed? Why does it matter? What decision should come next?</p>
+      <p>For my latest portfolio, projects, and professional work, visit <a href="https://pharaohchirchir.com" target="_blank" rel="noopener">pharaohchirchir.com ↗</a>.</p>
+
+      <div class="story-grid" aria-label="Professional focus areas">
+        <div class="story-card">
+          <span class="story-number">01</span>
+          <h3>From raw data to reliable reporting</h3>
+          <p>I help teams move from scattered spreadsheets and inconsistent extracts to structured reporting that leaders can trust.</p>
+        </div>
+        <div class="story-card">
+          <span class="story-number">02</span>
+          <h3>From dashboards to decisions</h3>
+          <p>I design visuals around the decision they need to support, not just the chart type that looks impressive.</p>
+        </div>
+        <div class="story-card">
+          <span class="story-number">03</span>
+          <h3>From AI hype to useful tools</h3>
+          <p>I explore AI where it helps analysts work faster: profiling data, summarising documents, building RAG tools, and improving workflows.</p>
+        </div>
+      </div>
     </div>
   </div>
-
-  <div class="modal-overlay" id="modal-portfolio" role="dialog" aria-modal="true" aria-labelledby="portfolio-title">
-    <div class="modal-box">
-      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
-      <h2 id="portfolio-title">Portfolio</h2>
-      <p>Projects spanning data pipelines, analytical dashboards, machine learning models, and client-facing reports across multiple industries.</p>
-      <p><a href="https://chirchirp.github.io/portfolio/" target="_blank" rel="noopener">Visit full portfolio →</a></p>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="contact-title">
-    <div class="modal-box">
-      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
-      <h2 id="contact-title">Get in touch</h2>
-      <p>Have a question, a dataset that's misbehaving, or a collaboration idea? I'd genuinely like to hear from you.</p>
-      <form id="contact-form" novalidate>
-        <div class="form-field">
-          <label for="c-name">Your name</label>
-          <input type="text" id="c-name" name="name" required autocomplete="name" placeholder="Pharaoh Chirchir">
-        </div>
-        <div class="form-field">
-          <label for="c-email">Email address</label>
-          <input type="email" id="c-email" name="email" required autocomplete="email" placeholder="you@example.com">
-        </div>
-        <div class="form-field">
-          <label for="c-msg">Message</label>
-          <textarea id="c-msg" name="message" rows="4" required placeholder="What's on your mind?"></textarea>
-        </div>
-        <button type="submit" class="btn-submit">Send message</button>
-      </form>
-    </div>
-  </div>
-
-
-  <!-- ═══════════════════════════════════════════

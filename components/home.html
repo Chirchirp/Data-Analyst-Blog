@@ -1,783 +1,134 @@
-<div id="home-view">
-
-<style>
-/* ═══════════════════════════════════════════════════════════
-   HOME PAGE — COMPLETE REDESIGN
-   Scoped to #home-view so zero bleed into post pages
-═══════════════════════════════════════════════════════════ */
-
-/* ── Design tokens ── */
-#home-view {
-  --h-ink:     #1a1b1c;
-  --h-ink2:    #4d4747;
-  --h-muted:   #292828;
-  --h-faint:   #9a9a9a;
-  --h-rule:    #e8e8e8;
-  --h-bg:      #fafaf8;
-  --h-surface: #ffffff;
-  --h-accent:  #185FA5;
-  --h-accent2: #0C447C;
-  --h-warm:    #f5f0e8;
-  --h-ease:    cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ── Hero ── */
-#home-view .hv-hero {
-  margin-top: var(--header-h);
-  background: var(--h-ink);
-  color: var(--h-surface);
-  padding: 6rem var(--site-padding) 5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Subtle grid texture */
-#home-view .hv-hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-}
-
-/* Accent blob */
-#home-view .hv-hero::after {
-  content: '';
-  position: absolute;
-  right: -10%;
-  top: -30%;
-  width: 55%;
-  height: 160%;
-  background: radial-gradient(ellipse at center, rgba(24,95,165,0.18) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-#home-view .hv-hero-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-}
-
-@media (max-width: 860px) {
-  #home-view .hv-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-}
-
-#home-view .hv-hero-left {}
-
-#home-view .hv-eyebrow {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-  color: rgba(255,255,255,0.45);
-  margin-bottom: 1.6rem;
-}
-#home-view .hv-eyebrow-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--h-accent);
-  animation: hv-pulse 2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-@keyframes hv-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(0.6); }
-}
-
-#home-view .hv-title {
-  font-family: var(--ff-display);
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--h-surface);
-  margin-bottom: 1.4rem;
-}
-#home-view .hv-title em {
-  font-style: italic;
-  color: rgba(255,255,255,0.45);
-}
-
-#home-view .hv-sub {
-  font-size: 1rem;
-  color: rgba(255,255,255,0.55);
-  line-height: 1.8;
-  max-width: 46ch;
-}
-
-#home-view .hv-hero-right {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-#home-view .hv-stat-row {
-  padding: 1.6rem 2rem;
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  transition: background 0.2s;
-}
-#home-view .hv-stat-row:last-child { border-bottom: none; }
-#home-view .hv-stat-row:hover { background: rgba(255,255,255,0.04); }
-
-#home-view .hv-stat-n {
-  font-family: var(--ff-display);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--h-surface);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  flex-shrink: 0;
-  min-width: 3.5rem;
-}
-#home-view .hv-stat-l {
-  font-size: 0.78rem;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 0.05em;
-  line-height: 1.4;
-}
-
-/* ── Section scaffold ── */
-#home-view .hv-body {
-  background: var(--h-bg);
-}
-#home-view .hv-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--site-padding);
-}
-
-/* ── Featured strip ── */
-#home-view .hv-featured-wrap {
-  padding: 4rem 0 0;
-}
-#home-view .hv-section-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-#home-view .hv-section-label {
-  font-size: 0.67rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--h-faint);
-  white-space: nowrap;
-}
-#home-view .hv-section-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--h-rule);
-}
-
-#home-view .hv-featured-card {
-  background: var(--h-surface);
-  border: 1px solid var(--h-rule);
-  border-radius: 2px;
-  padding: 2.8rem 3rem;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 3rem;
-  align-items: start;
-  cursor: pointer;
-  transition: border-color 0.25s var(--h-ease), box-shadow 0.25s var(--h-ease), transform 0.25s var(--h-ease);
-  position: relative;
-  overflow: hidden;
-}
-#home-view .hv-featured-card::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--h-accent);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.3s var(--h-ease);
-}
-#home-view .hv-featured-card:hover { border-color: #c8c8c8; box-shadow: 0 8px 40px rgba(0,0,0,0.08); transform: translateY(-2px); }
-#home-view .hv-featured-card:hover::before { transform: scaleY(1); }
-
-@media (max-width: 700px) {
-  #home-view .hv-featured-card { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.8rem; }
-}
-
-#home-view .hv-featured-main {}
-
-#home-view .hv-new-badge {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
-  background: var(--h-ink); color: var(--h-surface);
-  padding: 0.28rem 0.75rem 0.28rem 0.6rem;
-  margin-bottom: 1.1rem;
-  border-radius: 1px;
-}
-#home-view .hv-new-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: #4ade80;
-  animation: hv-pulse 2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-#home-view .hv-featured-title {
-  font-family: var(--ff-display);
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  color: var(--h-ink);
-  margin-bottom: 0.9rem;
-  transition: color 0.2s;
-}
-#home-view .hv-featured-card:hover .hv-featured-title { color: var(--h-accent); }
-
-#home-view .hv-featured-excerpt {
-  font-size: 0.93rem;
-  color: var(--h-muted);
-  line-height: 1.8;
-  max-width: 58ch;
-  margin-bottom: 1.6rem;
-}
-
-#home-view .hv-featured-footer {
-  display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
-}
-
-#home-view .hv-meta {
-  font-size: 0.72rem;
-  color: var(--h-faint);
-  letter-spacing: 0.03em;
-}
-
-#home-view .hv-featured-aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-top: 0.25rem;
-}
-
-#home-view .hv-read-time-big {
-  font-family: var(--ff-display);
-  font-size: 2.4rem;
-  font-weight: 700;
-  color: var(--h-rule);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  white-space: nowrap;
-}
-#home-view .hv-read-time-label {
-  font-size: 0.62rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--h-faint);
-  text-align: right;
-  margin-top: -0.2rem;
-}
-
-/* ── Tags ── */
-#home-view .hv-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-#home-view .hv-tag {
-  font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  border: 1px solid var(--h-rule);
-  padding: 0.22rem 0.65rem;
-  color: var(--h-muted);
-  border-radius: 1px;
-  transition: border-color 0.18s, color 0.18s;
-}
-#home-view .hv-tag:hover { border-color: var(--h-ink); color: var(--h-ink); }
-
-/* ── Read button ── */
-#home-view .hv-read-btn {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
-  color: var(--h-ink); background: none;
-  border: none; border-bottom: 1.5px solid var(--h-ink);
-  padding-bottom: 1px;
-  font-family: var(--ff-body);
-  cursor: pointer;
-  transition: gap 0.25s var(--h-ease), color 0.18s, border-color 0.18s;
-  white-space: nowrap;
-}
-#home-view .hv-read-btn .hv-arr {
-  display: inline-block;
-  transition: transform 0.25s var(--h-ease);
-}
-#home-view .hv-read-btn:hover { color: var(--h-accent); border-color: var(--h-accent); }
-#home-view .hv-read-btn:hover .hv-arr { transform: translateX(5px); }
-
-/* ── All Posts grid ── */
-#home-view .hv-posts-wrap {
-  padding: 3.5rem 0 5rem;
-}
-
-#home-view .hv-posts-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5px;
-  background: var(--h-rule);
-  border: 1px solid var(--h-rule);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-@media (max-width: 980px) {
-  #home-view .hv-posts-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  #home-view .hv-posts-grid { grid-template-columns: 1fr; }
-}
-
-#home-view .hv-post-tile {
-  background: var(--h-surface);
-  padding: 2.2rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  cursor: pointer;
-  transition: background 0.22s var(--h-ease);
-  position: relative;
-}
-#home-view .hv-post-tile:hover { background: var(--h-warm); }
-
-#home-view .hv-tile-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-#home-view .hv-tile-num {
-  font-family: var(--ff-display);
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--h-rule);
-  letter-spacing: -0.05em;
-  line-height: 1;
-  flex-shrink: 0;
-  transition: color 0.22s;
-}
-#home-view .hv-post-tile:hover .hv-tile-num { color: var(--h-rule); }
-
-#home-view .hv-tile-rt {
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--h-faint);
-  padding-top: 0.3rem;
-  white-space: nowrap;
-}
-
-#home-view .hv-tile-title {
-  font-family: var(--ff-display);
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: var(--h-ink);
-  transition: color 0.2s;
-  flex: 1;
-}
-#home-view .hv-post-tile:hover .hv-tile-title { color: var(--h-accent); }
-
-#home-view .hv-tile-snippet {
-  font-size: 0.82rem;
-  color: var(--h-muted);
-  line-height: 1.7;
-  flex: 1;
-}
-
-#home-view .hv-tile-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--h-rule);
-  gap: 0.75rem;
-}
-
-#home-view .hv-tile-date {
-  font-size: 0.68rem;
-  color: var(--h-faint);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-#home-view .hv-tile-arrow {
-  width: 30px; height: 30px;
-  border: 1px solid var(--h-rule);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.75rem;
-  color: var(--h-muted);
-  flex-shrink: 0;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.25s var(--h-ease);
-}
-#home-view .hv-post-tile:hover .hv-tile-arrow {
-  background: var(--h-ink);
-  border-color: var(--h-ink);
-  color: var(--h-surface);
-  transform: translateX(3px);
-}
-
-/* ── 2-col body layout: posts + sidebar ── */
-#home-view .hv-main-layout {
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 4rem;
-  align-items: start;
-}
-@media (max-width: 980px) {
-  #home-view .hv-main-layout { grid-template-columns: 1fr; }
-  #home-view .hv-sidebar { display: none; }
-}
-
-/* ── Sidebar ── */
-#home-view .hv-sidebar {
-  position: sticky;
-  top: calc(var(--header-h) + 2rem);
-  align-self: start;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5px;
-  background: var(--h-rule);
-  border: 1px solid var(--h-rule);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-#home-view .hv-sidebar-block {
-  background: var(--h-surface);
-  padding: 1.75rem 1.6rem;
-}
-
-#home-view .hv-sidebar-label {
-  font-size: 0.64rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--h-faint);
-  margin-bottom: 1.25rem;
-  display: flex; align-items: center; gap: 0.6rem;
-}
-#home-view .hv-sidebar-label::after {
-  content: ''; flex: 1; height: 1px; background: var(--h-rule);
-}
-
-#home-view .hv-author-name {
-  font-family: var(--ff-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--h-ink);
-  margin-bottom: 0.2rem;
-  letter-spacing: -0.015em;
-}
-#home-view .hv-author-role {
-  font-size: 0.72rem;
-  color: var(--h-faint);
-  letter-spacing: 0.05em;
-  margin-bottom: 1rem;
-}
-#home-view .hv-author-bio {
-  font-size: 0.83rem;
-  color: var(--h-muted);
-  line-height: 1.75;
-  margin-bottom: 1.25rem;
-}
-
-#home-view .hv-skills {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border: 1px solid var(--h-rule);
-  border-radius: 1px;
-  overflow: hidden;
-}
-#home-view .hv-skills li {
-  font-size: 0.75rem;
-  color: var(--h-muted);
-  padding: 0.55rem 0.85rem;
-  border-bottom: 1px solid var(--h-rule);
-  display: flex; align-items: center; gap: 0.5rem;
-}
-#home-view .hv-skills li:last-child { border-bottom: none; }
-#home-view .hv-skills li::before {
-  content: '';
-  width: 4px; height: 4px;
-  background: var(--h-accent);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-#home-view .hv-topics {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-#home-view .hv-topics li { border-bottom: 1px solid var(--h-rule); }
-#home-view .hv-topics li:last-child { border-bottom: none; }
-#home-view .hv-topics a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.7rem 0;
-  font-size: 0.8rem;
-  color: var(--h-muted);
-  cursor: pointer;
-  transition: color 0.18s;
-}
-#home-view .hv-topics a:hover { color: var(--h-ink); }
-#home-view .hv-topic-count {
-  font-size: 0.65rem;
-  color: var(--h-faint);
-  background: var(--h-bg);
-  padding: 0.15rem 0.55rem;
-  border-radius: 100px;
-  border: 1px solid var(--h-rule);
-  flex-shrink: 0;
-}
-</style>
-
-  <!-- ════════ HERO ════════ -->
-  <section class="hv-hero" aria-labelledby="hv-hero-title">
-    <div class="hv-hero-inner">
-      <div class="hv-hero-left">
-        <p class="hv-eyebrow">
-          <span class="hv-eyebrow-dot"></span>
-          Pharaoh Chirchir · Senior Data Analyst
-        </p>
-        <h1 class="hv-title" id="hv-hero-title">
-          Numbers don't lie.<br><em>But they rarely tell<br>the full story.</em>
-        </h1>
-        <p class="hv-sub">Written for analysts who have been at this long enough to know the difference between a correct answer and a useful one. Every post comes with code, context, and a clear business outcome.</p>
-      </div>
-
-      <div class="hv-hero-right" role="list" aria-label="Blog statistics">
-        <div class="hv-stat-row" role="listitem">
-          <span class="hv-stat-n">8</span>
-          <span class="hv-stat-l">Posts<br>published</span>
-        </div>
-        <div class="hv-stat-row" role="listitem">
-          <span class="hv-stat-n">8+</span>
-          <span class="hv-stat-l">Years in<br>analytics</span>
-        </div>
-        <div class="hv-stat-row" role="listitem">
-          <span class="hv-stat-n">6</span>
-          <span class="hv-stat-l">Tools<br>covered</span>
+<main id="home-view" tabindex="-1">
+  <section class="welcome" aria-labelledby="welcome-title">
+    <div class="page-width welcome-grid">
+      <div class="welcome-copy">
+        <button class="by-author modal-trigger" type="button" data-modal="modal-about" aria-label="About Pharaoh Chirchir">
+          <img src="portrait.webp" alt="" width="44" height="44">
+          <span>Pharaoh Chirchir<small>Senior Data Analyst</small></span>
+        </button>
+        <h1 id="welcome-title">Numbers don’t lie.<br><em>But they rarely tell<br>the full story.</em></h1>
+        <p>I write about the decisions behind the data, from tracking down a mismatch in SQL to checking whether an AI answer is worth trusting.</p>
+        <div class="welcome-actions">
+          <a class="browse-link" href="#all-posts">Browse articles <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <button class="find-link" type="button" data-search-jump><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14Z"/></svg> Search</button>
         </div>
       </div>
+      <a class="spotlight post-link" href="#blog8" data-post="blog8" aria-labelledby="spot-label spot-title">
+          <div class="spot-art"><img src="data-story.svg" alt="" width="480" height="150"></div>
+          <div class="spot-copy">
+            <div class="spot-meta"><span id="spot-label">Latest article</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>8 min read</span></div>
+            <h2 id="spot-title">Before the Copilot: Your AI Is Only as Smart as the Data Beneath It</h2>
+            <div class="spot-footer"><time datetime="2026-09-11">Sep 11, 2026</time><span>Read article <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+          </div>
+        </a>
     </div>
   </section>
 
-  <!-- ════════ BODY ════════ -->
-  <div class="hv-body">
-    <div class="hv-container">
-      <div class="hv-main-layout">
+  <section class="page-width library" id="all-posts" aria-labelledby="library-title" tabindex="-1">
+    <div class="library-head">
+      <h2 id="library-title">Explore articles <span id="blog-results-note" aria-live="polite" aria-atomic="true">9</span></h2>
+      <div class="library-tools">
+        <label class="search-field">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14Z"/></svg>
+          <input type="search" id="blog-search" aria-label="Search articles" placeholder="Search by title, topic or tool" autocomplete="off">
+        </label>
+        <label class="order-field">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h6"/></svg>
+          <select id="article-order" aria-label="Sort articles">
+            <option value="recent">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="quick">Shortest read</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="topic-buttons" role="group" aria-label="Filter articles by topic">
+        <button type="button" data-filter="all" aria-pressed="true">All articles</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI & ML</button>
+        <button type="button" data-filter="sql" aria-pressed="false">SQL</button>
+        <button type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button type="button" data-filter="bi" aria-pressed="false">Power BI</button>
+        <button type="button" data-filter="engineering" aria-pressed="false">Data engineering</button>
+        <button type="button" data-filter="career" aria-pressed="false">Career</button>
+    </div>
+    <div class="entries">
+      <article class="entry" data-topics="ai" data-keywords="copilot governance kenya semantic layer readiness artificial intelligence data quality automation" data-minutes="8">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C11 9 9 11 3 12c6 1 8 3 9 9 1-6 3-8 9-9-6-1-8-3-9-9ZM19 2v5m-2.5-2.5h5"/></svg>AI strategy</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>8 min read</span></div>
+        <h3><a class="post-link" data-post="blog8" href="#blog8">Before the Copilot: Your AI Is Only as Smart as the Data Beneath It</a></h3>
+        <p>What happens when an AI assistant gives two answers to the same revenue question? Five checks to run before investing in a copilot.</p>
+        <div class="entry-bottom"><time datetime="2026-09-11">Sep 11, 2026</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-        <!-- ── LEFT: Featured + Posts ── -->
-        <div>
+      <article class="entry" data-topics="engineering bi" data-keywords="onelake data engineering ingestion medallion pipelines power bi lakehouse microsoft fabric" data-minutes="10">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Microsoft Fabric</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>10 min read</span></div>
+        <h3><a class="post-link" data-post="blog7" href="#blog7">One Platform to Rule All Your Data — Microsoft Fabric</a></h3>
+        <p>Follow data from its source through OneLake to Power BI, and see what changes when those tools share one platform.</p>
+        <div class="entry-bottom"><time datetime="2026-03-13">Mar 13, 2026</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-          <!-- FEATURED -->
-          <div class="hv-featured-wrap">
-            <div class="hv-section-header">
-              <span class="hv-section-label">Featured · Latest post</span>
-              <span class="hv-section-rule"></span>
-            </div>
+      <article class="entry" data-topics="ai python" data-keywords="python automation machine learning artificial intelligence ml analytics" data-minutes="9">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm3 4 3 3-3 3m6 0h4"/></svg>AI in practice</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>9 min read</span></div>
+        <h3><a class="post-link" data-post="blog-ai" href="#blog-ai">What AI Can Actually Do to Your Data — and What It Can't</a></h3>
+        <p>Where AI saves me time in analysis, where it makes mistakes, and which checks I still do myself.</p>
+        <div class="entry-bottom"><time datetime="2026-02-10">Feb 10, 2026</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-            <div class="hv-featured-card post-link" data-post="blog7" role="article" tabindex="0">
-              <div class="hv-featured-main">
-                <div class="hv-new-badge"><span class="hv-new-dot"></span> New</div>
-                <h2 class="hv-featured-title">One Platform to Rule All Your Data — Microsoft Fabric</h2>
-                <p class="hv-featured-excerpt">Microsoft Fabric promised to end the fragmentation wars in enterprise analytics. After two years of broad availability, the question isn't whether it's ambitious — it's whether the ambition holds up when real data hits real pipelines.</p>
-                <div class="hv-featured-footer">
-                  <div class="hv-tags">
-                    <span class="hv-tag">Microsoft Fabric</span>
-                    <span class="hv-tag">Data Engineering</span>
-                    <span class="hv-tag">OneLake</span>
-                    <span class="hv-tag">Power BI</span>
-                  </div>
-                  <span class="hv-meta">Mar 13 2026</span>
-                  <button class="hv-read-btn post-link" data-post="blog7">Read <span class="hv-arr">→</span></button>
-                </div>
-              </div>
-              <div class="hv-featured-aside">
-                <div>
-                  <div class="hv-read-time-big">10</div>
-                  <div class="hv-read-time-label">min read</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <article class="entry" data-topics="python sql" data-keywords="python pandas sql data quality wrangling transformation" data-minutes="12">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4Zm13 13 2 2 4-5"/></svg>Data cleaning</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>12 min read</span></div>
+        <h3><a class="post-link" data-post="blog5" href="#blog5">The Art of Data Cleaning: The Most Important Hour You are Probably Skipping</a></h3>
+        <p>A practical routine for catching duplicates, missing values and inconsistent formats before they reach a dashboard.</p>
+        <div class="entry-bottom"><time datetime="2026-01-20">Jan 20, 2026</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-          <!-- ALL POSTS GRID -->
-          <div class="hv-posts-wrap">
-            <div class="hv-section-header">
-              <span class="hv-section-label">All posts</span>
-              <span class="hv-section-rule"></span>
-            </div>
+      <article class="entry" data-topics="bi" data-keywords="power bi tableau charts visualization visualisation storytelling business intelligence dashboards" data-minutes="9">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Visualization</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>9 min read</span></div>
+        <h3><a class="post-link" data-post="blog2" href="#blog2">Embracing the Power of Data Visualization</a></h3>
+        <p>From a café heatmap to a CEO’s line chart, see how the decision you need to make shapes the chart you choose.</p>
+        <div class="entry-bottom"><time datetime="2025-10-20">Oct 20, 2025</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-            <div class="hv-posts-grid" role="list">
+      <article class="entry" data-topics="career sql python bi ai" data-keywords="excel machine learning ml python sql power bi data analyst skills" data-minutes="8">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h5v-5h5V8h7M16 4l4 4-4 4"/></svg>Career</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>8 min read</span></div>
+        <h3><a class="post-link" data-post="blog1" href="#blog1">The Journey of a Data Analyst: From Excel to Machine Learning</a></h3>
+        <p>How I moved from spreadsheets to machine learning, and what each tool taught me about asking better questions.</p>
+        <div class="entry-bottom"><time datetime="2025-07-27">Jul 27, 2025</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-              <article class="hv-post-tile post-link" data-post="blog-ai" role="listitem" tabindex="0">
-                <div class="hv-tile-top">
-                  <span class="hv-tile-num">01</span>
-                  <span class="hv-tile-rt">9 min</span>
-                </div>
-                <div class="hv-tags" style="margin-top:0.25rem;">
-                  <span class="hv-tag">AI</span><span class="hv-tag">Python</span><span class="hv-tag">ML</span>
-                </div>
-                <h3 class="hv-tile-title">What AI Can Actually Do to Your Data — and What It Can't</h3>
-                <p class="hv-tile-snippet">AI didn't make me a better analyst by doing my thinking for me. It made me better by handling the parts that used to eat the hours before the thinking could begin.</p>
-                <div class="hv-tile-footer">
-                  <span class="hv-tile-date">Feb 10, 2026</span>
-                  <span class="hv-tile-arrow">→</span>
-                </div>
-              </article>
+      <article class="entry" data-topics="sql" data-keywords="window functions common table expressions ctes performance query optimization analytics" data-minutes="18">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>SQL</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>18 min read</span></div>
+        <h3><a class="post-link" data-post="blog6" href="#blog6">Advanced SQL Techniques for Real-World Analysis</a></h3>
+        <p>Use window functions, CTEs and query plans to compare monthly revenue, remove duplicates and speed up slow queries.</p>
+        <div class="entry-bottom"><time datetime="2025-05-15">May 15, 2025</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-              <article class="hv-post-tile post-link" data-post="blog5" role="listitem" tabindex="0">
-                <div class="hv-tile-top">
-                  <span class="hv-tile-num">02</span>
-                  <span class="hv-tile-rt">4 min</span>
-                </div>
-                <div class="hv-tags" style="margin-top:0.25rem;">
-                  <span class="hv-tag">Python</span><span class="hv-tag">Pandas</span><span class="hv-tag">SQL</span>
-                </div>
-                <h3 class="hv-tile-title">The Art of Data Cleaning: The Most Important Hour You're Probably Skipping</h3>
-                <p class="hv-tile-snippet">Beautiful dashboards built on dirty data are just confident wrong answers. A systematic approach to the step that determines whether your analysis is trustworthy.</p>
-                <div class="hv-tile-footer">
-                  <span class="hv-tile-date">Jan 20, 2026</span>
-                  <span class="hv-tile-arrow">→</span>
-                </div>
-              </article>
+      <article class="entry" data-topics="career" data-keywords="eda exploratory data analysis lessons advice analysts skills" data-minutes="10">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17h6M10 21h4M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9"/></svg>Career</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>10 min read</span></div>
+        <h3><a class="post-link" data-post="blog3" href="#blog3">7 Things I Wish Someone Had Told Me Earlier</a></h3>
+        <p>Seven lessons I learned about exploring unfamiliar data, questioning assumptions and explaining findings to other people.</p>
+        <div class="entry-bottom"><time datetime="2025-02-15">Feb 15, 2025</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
 
-              <article class="hv-post-tile post-link" data-post="blog2" role="listitem" tabindex="0">
-                <div class="hv-tile-top">
-                  <span class="hv-tile-num">03</span>
-                  <span class="hv-tile-rt">6 min</span>
-                </div>
-                <div class="hv-tags" style="margin-top:0.25rem;">
-                  <span class="hv-tag">Tableau</span><span class="hv-tag">Power BI</span><span class="hv-tag">Storytelling</span>
-                </div>
-                <h3 class="hv-tile-title">Embracing the Power of Data Visualization</h3>
-                <p class="hv-tile-snippet">A line chart that convinced a CEO. A heatmap that saved a café. Choosing the right visual isn't about aesthetics — it's about getting people to act.</p>
-                <div class="hv-tile-footer">
-                  <span class="hv-tile-date">Oct 20, 2025</span>
-                  <span class="hv-tile-arrow">→</span>
-                </div>
-              </article>
-
-              <article class="hv-post-tile post-link" data-post="blog1" role="listitem" tabindex="0">
-                <div class="hv-tile-top">
-                  <span class="hv-tile-num">04</span>
-                  <span class="hv-tile-rt">5 min</span>
-                </div>
-                <div class="hv-tags" style="margin-top:0.25rem;">
-                  <span class="hv-tag">Excel</span><span class="hv-tag">SQL</span><span class="hv-tag">ML</span>
-                </div>
-                <h3 class="hv-tile-title">The Journey of a Data Analyst: From Excel to Machine Learning</h3>
-                <p class="hv-tile-snippet">Seven years, six tools, and one lesson that kept repeating itself. A candid walkthrough of how the craft actually compounds.</p>
-                <div class="hv-tile-footer">
-                  <span class="hv-tile-date">Jul 27, 2025</span>
-                  <span class="hv-tile-arrow">→</span>
-                </div>
-              </article>
-
-              <article class="hv-post-tile post-link" data-post="blog6" role="listitem" tabindex="0">
-                <div class="hv-tile-top">
-                  <span class="hv-tile-num">05</span>
-                  <span class="hv-tile-rt">8 min</span>
-                </div>
-                <div class="hv-tags" style="margin-top:0.25rem;">
-                  <span class="hv-tag">SQL</span><span class="hv-tag">Performance</span>
-                </div>
-                <h3 class="hv-tile-title">Advanced SQL Techniques for Analysts</h3>
-                <p class="hv-tile-snippet">Window functions, CTEs, and query optimization that actually matter on the job — not just in interviews.</p>
-                <div class="hv-tile-footer">
-                  <span class="hv-tile-date">May 15, 2025</span>
-                  <span class="hv-tile-arrow">→</span>
-                </div>
-              </article>
-
-              <article class="hv-post-tile post-link" data-post="blog3" role="listitem" tabindex="0">
-                <div class="hv-tile-top">
-                  <span class="hv-tile-num">06</span>
-                  <span class="hv-tile-rt">7 min</span>
-                </div>
-                <div class="hv-tags" style="margin-top:0.25rem;">
-                  <span class="hv-tag">Career</span><span class="hv-tag">EDA</span>
-                </div>
-                <h3 class="hv-tile-title">7 Things I Wish Someone Had Told Me Earlier</h3>
-                <p class="hv-tile-snippet">Not "learn Python" advice. Real inflection points — mindset shifts and tactical moves that changed how I work with data.</p>
-                <div class="hv-tile-footer">
-                  <span class="hv-tile-date">Feb 15, 2025</span>
-                  <span class="hv-tile-arrow">→</span>
-                </div>
-              </article>
-
-              <article class="hv-post-tile post-link" data-post="blog4" role="listitem" tabindex="0">
-                <div class="hv-tile-top">
-                  <span class="hv-tile-num">07</span>
-                  <span class="hv-tile-rt">5 min</span>
-                </div>
-                <div class="hv-tags" style="margin-top:0.25rem;">
-                  <span class="hv-tag">ML</span><span class="hv-tag">Trends</span>
-                </div>
-                <h3 class="hv-tile-title">Reflections on the Future of Data Science</h3>
-                <p class="hv-tile-snippet">Augmented analytics, explainable AI, and the irreplaceable human element. Where the field is heading and what it means for analysts who want to stay ahead.</p>
-                <div class="hv-tile-footer">
-                  <span class="hv-tile-date">Dec 1, 2024</span>
-                  <span class="hv-tile-arrow">→</span>
-                </div>
-              </article>
-
-            </div><!-- /hv-posts-grid -->
-          </div><!-- /hv-posts-wrap -->
-        </div><!-- /left col -->
-
-        <!-- ── SIDEBAR ── -->
-        <aside class="hv-sidebar" aria-label="About the author and topics">
-
-          <div class="hv-sidebar-block">
-            <p class="hv-sidebar-label">About the author</p>
-            <p class="hv-author-name">Pharaoh Chirchir</p>
-            <p class="hv-author-role">Senior Data Analyst</p>
-            <p class="hv-author-bio">More than 8 years turning messy, contested data into decisions people actually trust. I write for analysts past the basics who want to go deeper — technically and strategically.</p>
-            <ul class="hv-skills">
-              <li>SQL · Python · R</li>
-              <li>Power BI · Tableau</li>
-              <li>Machine Learning &amp; AI</li>
-              <li>Statistical Analysis</li>
-              <li>Microsoft Fabric . Snowflake</li>
-            </ul>
-          </div>
-
-          <div class="hv-sidebar-block">
-            <p class="hv-sidebar-label">Browse topics</p>
-            <ul class="hv-topics">
-              <li><a class="post-link" data-post="blog7">Microsoft Fabric <span class="hv-topic-count">1 post</span></a></li>
-              <li><a class="post-link" data-post="blog-ai">AI in Analytics <span class="hv-topic-count">1 post</span></a></li>
-              <li><a class="post-link" data-post="blog5">Data Cleaning <span class="hv-topic-count">1 post</span></a></li>
-              <li><a class="post-link" data-post="blog2">Visualization <span class="hv-topic-count">1 post</span></a></li>
-              <li><a class="post-link" data-post="blog6">SQL <span class="hv-topic-count">1 post</span></a></li>
-              <li><a class="post-link" data-post="blog1">Career <span class="hv-topic-count">2 posts</span></a></li>
-              <li><a class="post-link" data-post="blog4">Data Science <span class="hv-topic-count">1 post</span></a></li>
-            </ul>
-          </div>
-
-        </aside><!-- /sidebar -->
-
-      </div><!-- /hv-main-layout -->
-    </div><!-- /hv-container -->
-  </div><!-- /hv-body -->
-
-</div><!-- /home-view -->
+      <article class="entry" data-topics="ai career" data-keywords="machine learning ml augmented analytics explainable ai artificial intelligence models statistics" data-minutes="7">
+        <div class="entry-meta"><span class="category"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm4 5-2 6-6 2 2-6 6-2Z"/></svg>Data science</span><span class="duration"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm0 4v5l3 2"/></svg>7 min read</span></div>
+        <h3><a class="post-link" data-post="blog4" href="#blog4">Reflections on the Future of Data Science</a></h3>
+        <p>As more analysis gets automated, which parts of the job still depend on human judgment?</p>
+        <div class="entry-bottom"><time datetime="2024-12-01">Dec 1, 2024</time><span class="entry-arrow"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div>
+      </article>
+    </div>
+    <div class="no-matches" hidden>
+      <h3>No articles found</h3>
+      <p>Try another keyword or clear your filters to see everything.</p>
+      <button type="button" class="browse-link" id="show-all">Show all articles</button>
+    </div>
+    <aside class="meet-author" aria-label="About the author">
+      <div>
+        <h2>More from Pharaoh</h2>
+        <p>See how I use SQL, Python, Power BI and AI in projects you can try for yourself.</p>
+      </div>
+      <div class="author-links">
+        <button type="button" class="modal-trigger" data-modal="modal-about">My story</button>
+        <a href="https://pharaohchirchir.com/#projects" target="_blank" rel="noopener">View projects <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      </div>
+    </aside>
+  </section>
+</main>
