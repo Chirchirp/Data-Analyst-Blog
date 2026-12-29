@@ -8,7 +8,7 @@
  * To add a new blog post:
  *   1. Create posts/blog7.html  (copy an existing post as a template)
  *   2. Add 'blog7' to the POSTS array below
- *   3. Add its card to components/home.html (entries section)
+ *   3. Add its card to components/home.html?v=014d52f79ccd (entries section)
  *   That's it — no changes to index.html or main.js needed.
  * ─────────────────────────────────────────────────────────────
  */
@@ -19,16 +19,16 @@
   /* ── Component manifest ──────────────────────────────────── */
 
   const COMPONENTS = [
-    { slot: 'slot-header', file: 'components/header.html?v=blog2' },
-    { slot: 'slot-home',   file: 'components/home.html?v=blog2'   },
-    { slot: 'slot-footer', file: 'components/footer.html?v=blog2' },
-    { slot: 'slot-modals', file: 'components/modals.html' },
+    { slot: 'slot-header', file: 'components/header.html?v=83d860e4f8b2' },
+    { slot: 'slot-home',   file: 'components/home.html?v=014d52f79ccd'   },
+    { slot: 'slot-footer', file: 'components/footer.html?v=6ed81125a183' },
+    { slot: 'slot-modals', file: 'components/modals.html?v=3a6d0f5adf25' },
   ];
 
   /**
    * Post manifest — order controls DOM order (not display order).
    * Display order is determined by the navigation logic in main.js.
-   * Add new posts here and in components/home.html.
+   * Add new posts here and in components/home.html?v=014d52f79ccd.
    */
   const POSTS = [
     'blog8',
